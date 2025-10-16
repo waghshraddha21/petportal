@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption Portal - Connecting Shelters and Loving Homes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --primary-color: #ff7f50; /* Coral */
+            --secondary-color: #4a4a4a;
+            --background-color: #fdfaf7;
+            --card-background: #ffffff;
+            --text-color: #333;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            margin: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--card-background);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .logo i {
+            margin-right: 8px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url("https://i.pinimg.com/1200x/db/27/51/db275160f0d4790f05724be3730f1890.jpg") no-repeat center/cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 70vh;
+        }
+        
+        .hero-content {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none; /* For button element */
+        }
+
+        .cta-button:hover {
+            background-color: #e56a40;
+            transform: translateY(-3px);
+        }
+
+        /* Filter Section */
+        .filters {
+            background: var(--card-background);
+            padding: 20px;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+        
+        .filter-group select, .filter-group input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            min-width: 200px;
+            font-family: var(--font-body);
+        }
+
+        /* Pet Grid Section */
+        #pets {
+            padding: 40px 0;
+        }
+
+        #pets h2 {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .pet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pet-card {
+            background: var(--card-background);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .pet-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .pet-info {
+            padding: 20px;
+        }
+
+        .pet-info h3 {
+            font-family: var(--font-heading);
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+        }
+
+        .pet-meta {
+            display: flex;
+            gap: 15px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+        
+        .pet-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pet-card p {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .adopt-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .adopt-button:hover {
+            background-color: #333;
+        }
+        
+        /* Modal for Pet Details */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 700px;
+            border-radius: 15px;
+            position: relative;
+            animation: slideIn 0.4s;
+        }
+        
+        @keyframes slideIn {
+            from {transform: translateY(-50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #modal-pet-details {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        #modal-pet-details img {
+            width: 48%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        #modal-pet-info {
+             width: 100%; /* Make info section take full width on new line */
+        }
+        
+        #modal-pet-info h2 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            margin-top: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { display: none; } /* Simple hiding for demo */
+            #modal-pet-details { flex-direction: column; align-items: center; }
+            #modal-pet-details img { width: 100%; height: auto; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo"><i class="fas fa-paw"></i> PetPortal</div>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#pets">Find a Pet</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Find Your Forever Friend</h1>
+                <p>Connecting loving homes with adorable pets from shelters near you.</p>
+                <a href="#pets" class="cta-button">Meet Them Now</a>
+            </div>
+        </section>
+
+        <section id="pets" class="container">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="petType">I'm looking for a...</label>
+                    <select id="petType">
+                        <option value="all">Any Pet</option>
+                        <option value="Dog">Dog</option>
+                        <option value="Cat">Cat</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="location">Location</label>
+                    <select id="location">
+                        <option value="all">Any Location</option>
+                        </select>
+                </div>
+            </div>
+
+            <h2>Available for Adoption</h2>
+            <div class="pet-grid" id="pet-grid-container">
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Pet Adoption Portal. All rights reserved.</p>
+    </footer>
+
+    <div id="pet-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-pet-details">
+                <img id="modal-pet-img" src="" alt="Pet Image">
+                <img id="modal-pet-img2" src="" alt="Pet Image 2">
+                <div id="modal-pet-info">
+                    <h2 id="modal-pet-name"></h2>
+                    <p><strong>Breed:</strong> <span id="modal-pet-breed"></span></p>
+                    <p><strong>Age:</strong> <span id="modal-pet-age"></span></p>
+                    <p><strong>Gender:</strong> <span id="modal-pet-gender"></span></p>
+                    <p><strong>Location:</strong> <span id="modal-pet-location"></span></p>
+                    <p id="modal-pet-desc"></p>
+                    <button class="cta-button">Adopt Me!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Pet data based on your provided information
+        const pets = [
+            // Dogs
+            { id: 1, name: "Bruno", type: "Dog", age: "2 years", breed: "Labrador Retriever", gender: "Male", location: "Pune", description: "Bruno is a cheerful and loving Labrador who adores people and long walks. He’s fully vaccinated, potty-trained, and gets along great with kids and other pets. Bruno loves fetch, belly rubs, and being the center of attention. He’s looking for a family who can give him the same love and joy he brings. 🐾", image: "https://i.pinimg.com/1200x/7f/fc/42/7ffc421e6c98ffeed243ea2715de315c.jpg", image2: "https://i.pinimg.com/736x/b2/58/23/b2582330fdd113a30adeeb2c9c5cd034.jpg" },
+            { id: 2, name: "Daisy", type: "Dog", age: "3 years", breed: "Indie", gender: "Female", location: "Mumbai", description: "Daisy is a calm, well-behaved girl rescued from the streets. She’s affectionate, quiet, and loves curling up beside you. Daisy is vaccinated and sterilized, and she would make a perfect companion for someone looking for a loyal, low-maintenance friend. 💛",  image: "https://i.pinimg.com/1200x/99/60/12/996012fa79fc6190df070bc9d4421ddd.jpg"},
+            { id: 3, name: "Max", type: "Dog", age: "8 months", breed: "Beagle", gender: "Male", location: "Bengaluru", description: "Max is a curious and energetic pup who’s full of life! He enjoys outdoor adventures, playing with toys, and learning new tricks. Max has had his basic vaccinations and is ready to join a home that can keep up with his playful spirit. 🐕‍🦺", image: "https://i.pinimg.com/736x/ed/6a/18/ed6a183d83fa41d0b9e5a69a76981250.jpg" },
+            { id: 4, name: "Coco", type: "Dog", age: "1.5 years", breed: "Pomeranian", gender: "Female", location: "Nagpur", description: "Coco is a fluffy ball of joy! She’s affectionate, loves being pampered, and enjoys short walks and cozy naps. Coco is vaccinated, healthy, and ideal for apartment living. If you’re looking for a sweet lap dog, Coco’s your girl! 🎀", image: "https://i.pinimg.com/736x/51/13/ff/5113ffd1f95a097a34dce1f87ef03e4d.jpg" },
+            { id: 5, name: "Rocky", type: "Dog", age: "4 years", breed: "German Shepherd", gender: "Male", location: "Delhi NCR", description: "Rocky is a loyal and intelligent German Shepherd with a protective heart. He’s well-trained, alert, and affectionate with his family. Rocky is perfect for someone who wants a loyal companion and a gentle guardian. 🐾", image: "https://i.pinimg.com/1200x/14/51/bf/1451bf611dc53784888b73ab3ba4aba9.jpg" },
+            // Cats
+            { id: 6, name: "Luna", type: "Cat", age: "2 years", breed: "Persian Cat", gender: "Female", location: "Mumbai", description: "Luna is an elegant Persian beauty who loves gentle cuddles and quiet corners. She’s calm, affectionate, and enjoys being brushed and pampered. Luna is vaccinated, litter-trained, and waiting for a peaceful home where she’ll be treated like royalty. 👑", image: "https://i.pinimg.com/1200x/fe/f6/1a/fef61a50d0cfaa2c015bd71a6afd564a.jpg", image2: "https://i.pinimg.com/1200x/73/b1/60/73b160ef0c7eee5b8f8ff488913aa3a2.jpg" },
+            { id: 7, name: "Simba", type: "Cat", age: "1 year", breed: "British Shorthair", gender: "Male", location: "Pune", description: "Simba is an adventurous little guy with endless curiosity. He loves chasing toys, exploring every corner, and greeting people at the door. Fully vaccinated and playful, Simba is perfect for families looking for a fun, energetic pet. 🧡", image: "https://i.pinimg.com/1200x/a7/ec/c2/a7ecc217816a47a9b757828f72ebcaa2.jpg" },
+            { id: 8, name: "Misty", type: "Cat", age: "3 years", breed: "Himalayan Cat", gender: "Female", location: "Bengaluru", description: "Misty is a soft-spoken kitty with a heart full of love. She’s shy at first but warms up once she trusts you. Misty enjoys quiet naps, gentle strokes, and sunny windowsills. She’s healthy, spayed, and ready for a patient, loving home. 🌸", image: "https://i.pinimg.com/1200x/c3/5d/19/c35d1925191d1638481ef1639c3d37a7.jpg" },
+            { id: 9, name: "Oreo", type: "Cat", age: "2.5 years", breed: "Domestic Shorthair", gender: "Male", location: "Hyderabad", description: "Oreo is a black-and-white cutie who’s friendly, chatty, and always hungry for treats. He loves playing with strings and following people around the house. Oreo is vaccinated, dewormed, and would be a great companion for anyone who loves active pets. 🍪", image: "https://i.pinimg.com/736x/ae/d0/f7/aed0f76f6b2ed9a7ce9dc29a07ad9088.jpg" },
+            { id: 10, name: "Bella", type: "Cat", age: "4 years", breed: "Ragdoll", gender: "Female", location: "Delhi NCR", description: "Bella is a soft, loving Ragdoll cat who enjoys being held and cuddled. She’s calm, affectionate, and great with kids. Bella is vaccinated, litter-trained, and perfect for apartment living. She’ll fill your home with warmth and affection. 💖", image: "https://i.pinimg.com/1200x/7e/12/8e/7e128e939a582f6e88155d3561cf3260.jpg" },
+            { id: 11, name: "Shadow", type: "Cat", age: "5 years", breed: "Bombay Cat", gender: "Male", location: "Jaipur", description: "Shadow is a sleek, intelligent cat who loves peace and routine. He prefers watching the world quietly rather than being in the spotlight. Shadow is vaccinated, neutered, and ideal for someone who appreciates a calm and independent pet. 🌙", image: "https://i.pinimg.com/1200x/d0/c0/ee/d0c0eec1ed389bec43ed2c9589645a58.jpg" }
+        ];
+
+        const petGrid = document.getElementById('pet-grid-container');
+        const modal = document.getElementById('pet-modal');
+        const closeBtn = document.querySelector('.close-btn');
+        const petTypeFilter = document.getElementById('petType');
+        const locationFilter = document.getElementById('location');
+
+        // Function to display pets in the grid
+        function displayPets(filteredPets) {
+            petGrid.innerHTML = ''; // Clear existing pets
+            filteredPets.forEach(pet => {
+                const petCard = document.createElement('div');
+                petCard.className = 'pet-card';
+                petCard.dataset.id = pet.id; // Store pet id in the card
+                
+                petCard.innerHTML = `
+                    <img src="${pet.image}" alt="Photo of ${pet.name}">
+                    <div class="pet-info">
+                        <h3>${pet.name}</h3>
+                        <div class="pet-meta">
+                            <span><i class="fas fa-birthday-cake"></i> ${pet.age}</span>
+                            <span><i class="fas fa-paw"></i> ${pet.breed}</span>
+                            <span><i class="fas fa-map-marker-alt"></i> ${pet.location}</span>
+                        </div>
+                        <p>${pet.description}</p>
+                        <button class="adopt-button">View Details</button>
+                    </div>
+                `;
+                petGrid.appendChild(petCard);
+            });
+        }
+        
+        // Function to open the modal with pet details
+        function openModal(petId) {
+            const pet = pets.find(p => p.id === parseInt(petId));
+            if (pet) {
+                document.getElementById('modal-pet-img').src = pet.image;
+                
+                const modalImg2 = document.getElementById('modal-pet-img2');
+                if (pet.image2) { // Check if the pet has a second image
+                    modalImg2.src = pet.image2;
+                    modalImg2.style.display = 'block'; // Show it
+                } else {
+                    modalImg2.style.display = 'none'; // Hide it if no second image exists
+                }
+
+                document.getElementById('modal-pet-name').textContent = pet.name;
+                document.getElementById('modal-pet-breed').textContent = pet.breed;
+                document.getElementById('modal-pet-age').textContent = pet.age;
+                document.getElementById('modal-pet-gender').textContent = pet.gender;
+                document.getElementById('modal-pet-location').textContent = pet.location;
+                document.getElementById('modal-pet-desc').textContent = pet.description;
+                modal.style.display = 'block';
+            }
+        }
+        
+        // Populate location filter dropdown
+        function populateLocations() {
+            const locations = [...new Set(pets.map(pet => pet.location))]; // Get unique locations
+            locations.forEach(location => {
+                const option = document.createElement('option');
+                option.value = location;
+                option.textContent = location;
+                locationFilter.appendChild(option);
+            });
+        }
+
+        // Filter logic
+        function filterPets() {
+            const type = petTypeFilter.value;
+            const location = locationFilter.value;
+
+            let filteredPets = pets;
+
+            if (type !== 'all') {
+                filteredPets = filteredPets.filter(pet => pet.type === type);
+            }
+            if (location !== 'all') {
+                filteredPets = filteredPets.filter(pet => pet.location === location);
+            }
+            displayPets(filteredPets);
+        }
+
+        // Event Listeners
+        petGrid.addEventListener('click', (e) => {
+            if (e.target.classList.contains('adopt-button')) {
+                const card = e.target.closest('.pet-card');
+                openModal(card.dataset.id);
+            }
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        petTypeFilter.addEventListener('change', filterPets);
+        locationFilter.addEventListener('change', filterPets);
+
+        // Initial setup
+        populateLocations();
+        displayPets(pets); // Display all pets initially
+    </script>
+</body>
+</html>
